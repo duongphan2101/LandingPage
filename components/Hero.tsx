@@ -42,7 +42,7 @@ export function Hero() {
                         </h1>
 
                         <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed">
-                            Laptop 2-in-1 màn hình Dynamic AMOLED 2X 16" 3K 120Hz, Intel Core Ultra 7,
+                            Laptop 2-in-1 màn hình Dynamic AMOLED 2X 16&quot; 3K 120Hz, Intel Core Ultra 7,
                             16 GB RAM, bản lề xoay 360° và S Pen đi kèm — mọi thứ bạn cần để làm việc và sáng tạo.
                         </p>
 

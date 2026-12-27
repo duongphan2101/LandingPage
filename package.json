@@ -16,13 +16,16 @@
     "@google/genai": "^2.10.0",
     "@mui/icons-material": "^9.2.0",
     "@mui/material": "^9.2.0",
+    "@types/three": "^0.188.0",
     "antd": "^6.5.0",
     "lucide-react": "^1.23.0",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-chatbotify": "^2.5.0",
     "react-dom": "19.2.4",
-    "react-lite-youtube-embed": "^3.6.0"
+    "react-lite-youtube-embed": "^3.6.0",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
