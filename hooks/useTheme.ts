@@ -1,44 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
+const THEME_EVENT = "xbooks-theme-change";
+
+function subscribe(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(THEME_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getSnapshot(): Theme {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function getServerSnapshot(): Theme {
+  return "dark";
+}
+
+const emptySubscribe = () => () => {};
+
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>("light");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
-  useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-
-    if (stored) {
-      setTheme(stored);
-    } else {
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
-
-      setTheme(prefersDark ? "dark" : "light");
+  const toggle = useCallback(() => {
+    const next: Theme = getSnapshot() === "dark" ? "light" : "dark";
+    document.documentElement.classList.toggle("dark", next === "dark");
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Ignore storage failures in restricted browsing modes.
     }
-
-    setMounted(true);
+    window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
-  useEffect(() => {
-    if (!mounted) return;
-
-    document.documentElement.classList.toggle(
-      "dark",
-      theme === "dark"
-    );
-
-    localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
-
-  return {
-    theme,
-    mounted,
-    toggle: () =>
-      setTheme((t) => (t === "dark" ? "light" : "dark")),
-  };
+  return { theme, mounted, toggle };
 }
